@@ -108,7 +108,7 @@ function renderHero(countries) {
       </div>
       <div class="hero-card glass-card">
         <div class="hero-label">Top-Land</div>
-        <div class="hero-value" style="font-size:1.6rem">${top ? flagFromCode(top.code) + ' ' + countryName(top.code) : '–'}</div>
+        <div class="hero-value" style="font-size:1.6rem">${top ? flagFromCode(top.code) + ' ' + htmlEscape(countryName(top.code)) : '–'}</div>
         <div class="hero-sub">${top ? fmtNumber(top.count) + ' User' : 'Keine Daten'}</div>
       </div>
     </div>

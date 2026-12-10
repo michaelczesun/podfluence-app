@@ -444,7 +444,7 @@ export default {
         <div class="obr-error glass-card" style="display:flex;flex-direction:column;align-items:center;gap:12px;padding:40px;text-align:center">
           <div style="font-size:48px">⚠️</div>
           <div style="font-size:16px;font-weight:600">Panel konnte nicht initialisiert werden</div>
-          <div style="color:var(--text-muted,#8e8e93);font-size:13px">${(mountErr && (mountErr.message || String(mountErr))) || 'Unbekannter Fehler'}</div>
+          <div style="color:var(--text-muted,#8e8e93);font-size:13px">${htmlEscape(String((mountErr && (mountErr.message || String(mountErr))) || 'Unbekannter Fehler'))}</div>
         </div>
       `
     }

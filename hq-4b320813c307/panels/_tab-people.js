@@ -3,7 +3,7 @@
 // Sub-Tabs sind echte Panel-Module unter /panels/*.js (oder ein Inline-Placeholder für Phase 3).
 
 import { sb } from '/lib/supabase.js?v=20260610q'
-import { toast, iconHtml } from '/lib/ui.js?v=20260610q'
+import { toast, iconHtml, htmlEscape } from '/lib/ui.js?v=20260610q'
 import { fadeIn } from '/lib/animations.js?v=20260610q'
 import { pullToRefresh } from '/lib/layout-extras.js?v=20260610q'
 import { sendTestPush } from '/lib/panel-actions.js?v=20260610q'
@@ -140,7 +140,7 @@ async function mountLtvSummary(rootEl) {
     `
   } catch (e) {
     console.error('[ltv-summary] load failed', e)
-    body.innerHTML = `<div class="ltv-err">LTV-Summary konnte nicht geladen werden: ${e?.message || e}</div>`
+    body.innerHTML = `<div class="ltv-err">LTV-Summary konnte nicht geladen werden: ${htmlEscape(String(e?.message || e))}</div>`
   }
 }
 
@@ -193,7 +193,7 @@ async function mountPowerUsers(rootEl) {
     })
   } catch (e) {
     console.error('[power-users] load failed', e)
-    listEl.innerHTML = `<div class="pu-err">Power-Users konnten nicht geladen werden: ${e?.message || e}</div>`
+    listEl.innerHTML = `<div class="pu-err">Power-Users konnten nicht geladen werden: ${htmlEscape(String(e?.message || e))}</div>`
   }
 }
 
@@ -297,7 +297,7 @@ async function mountChurnRisk(rootEl) {
     })
   } catch (e) {
     console.error('[churn-risk] load failed', e)
-    listEl.innerHTML = `<div class="cr-err">Churn-Risk konnte nicht geladen werden: ${e?.message || e}</div>`
+    listEl.innerHTML = `<div class="cr-err">Churn-Risk konnte nicht geladen werden: ${htmlEscape(String(e?.message || e))}</div>`
   }
 }
 

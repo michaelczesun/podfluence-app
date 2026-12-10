@@ -403,7 +403,7 @@ function openBroadcastDetail(b) {
   const cr = clickRate(delivered, clicked)
 
   drawer({
-    title: htmlEscape(b.subject || 'Broadcast-Details'),
+    title: b.subject || 'Broadcast-Details',  // Drawer setzt Titel als Text (10.12.2026)
     width: 480,
     content: `
       <div style="display:flex;flex-direction:column;gap:18px;">
