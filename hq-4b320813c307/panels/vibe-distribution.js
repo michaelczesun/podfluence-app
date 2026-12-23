@@ -1,3 +1,4 @@
+import '/hq-4b320813c307/lib/csp-events.js?v=20261223csp1' // CSP: Ersatz fuer eingebettete onclick/onerror
 import { sb } from '/lib/supabase.js?v=20260610q'
 import { toast, modal, fmtNumber, fmtDateTime, fmtRelativeTime, htmlEscape, iconHtml } from '/lib/ui.js?v=20260610q'
 import { makeDonutChart, makeBarChart } from '/lib/charts.js?v=20260610q'
@@ -510,7 +511,7 @@ export default {
           <p style="color:var(--muted);max-width:480px;margin:0 auto 20px;font-family:monospace;font-size:12px;">
             ${htmlEscape(e?.message || String(e))}
           </p>
-          <button class="btn btn-primary" onclick="location.reload()">Seite neu laden</button>
+          <button class="btn btn-primary" data-crm-action="reload">Seite neu laden</button>
         </div>`
     }
   },

@@ -2,6 +2,7 @@
 // Delegate-Pattern: lädt das eigentliche Sub-Panel dynamisch und mounted es in die Inner-Container.
 // Sub-Tabs sind echte Panel-Module unter /panels/*.js (oder ein Inline-Placeholder für Phase 3).
 
+import '/hq-4b320813c307/lib/csp-events.js?v=20261223csp1' // CSP: Ersatz fuer eingebettete onclick/onerror
 import { sb } from '/lib/supabase.js?v=20260610q'
 import { toast, iconHtml, htmlEscape } from '/lib/ui.js?v=20260610q'
 import { fadeIn } from '/lib/animations.js?v=20260610q'
@@ -167,7 +168,7 @@ async function mountPowerUsers(rootEl) {
       const name = (r.full_name || r.username || 'Unbekannt').replace(/[<>&"]/g, c => ({ '<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;' }[c]))
       const uname = (r.username ? '@' + r.username : '').replace(/[<>&"]/g, c => ({ '<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;' }[c]))
       const av = r.avatar_url
-        ? `<img class="pu-av" src="${String(r.avatar_url).replace(/"/g, '&quot;')}" alt="" loading="lazy" onerror="this.style.background='rgba(255,255,255,0.08)';this.removeAttribute('src')">`
+        ? `<img class="pu-av" src="${String(r.avatar_url).replace(/"/g, '&quot;')}" alt="" loading="lazy" data-img-fallback="blank">`
         : `<div class="pu-av"></div>`
       return `
         <div class="pu-row" data-uid="${r.user_id}" title="Score ${score} · ${posts} Posts · ${hours}h">

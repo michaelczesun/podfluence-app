@@ -1,3 +1,4 @@
+import '/hq-4b320813c307/lib/csp-events.js?v=20261223csp1' // CSP: Ersatz fuer eingebettete onclick/onerror
 import { sb } from '/lib/supabase.js?v=20260610q'
 import { toast, confirmDialog, fmtNumber, fmtDateTime, fmtRelativeTime, htmlEscape, iconHtml, debounce } from '/lib/ui.js?v=20260610q'
 import { makeAreaChart, makeDonutChart } from '/lib/charts.js?v=20260610q'
@@ -275,7 +276,7 @@ function renderForm(counts) {
         <div class="push-preview-wrap">
           <div class="push-preview ios-look">
             <div class="push-preview-icon">
-              <img src="/i/icon-180.png" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='grid';" />
+              <img src="/i/icon-180.png" alt="" data-img-fallback="hide-next:grid" />
               <div class="icon-fallback" style="display:none;">${iconHtml('bell')}</div>
             </div>
             <div class="push-preview-body">

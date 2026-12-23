@@ -1,3 +1,4 @@
+import '/hq-4b320813c307/lib/csp-events.js?v=20261223csp1' // CSP: Ersatz fuer eingebettete onclick/onerror
 import { sb } from '/lib/supabase.js?v=20260610q'
 import { toast, modal, confirmDialog, fmtNumber, htmlEscape, debounce } from '/lib/ui.js?v=20260610q'
 import { makeAreaChart, makeBarChart, makeDonutChart, makeSparkline } from '/lib/charts.js?v=20260610q'
@@ -73,7 +74,7 @@ function podcasterCard(r) {
   const cover = r.podcast_cover || r.avatar_url || ''
   const initials = (r.display_name || '?').slice(0, 2).toUpperCase()
   const coverEl = cover
-    ? `<img src="${htmlEscape(cover)}" alt="" class="tp-cover-img" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+    ? `<img src="${htmlEscape(cover)}" alt="" class="tp-cover-img" data-img-fallback="hide-next:flex">
        <div class="tp-cover-fallback" style="display:none">${htmlEscape(initials)}</div>`
     : `<div class="tp-cover-fallback">${htmlEscape(initials)}</div>`
 
@@ -362,7 +363,7 @@ function openProfileDrawer(row, onChange) {
   const cover = row.podcast_cover || row.avatar_url || ''
   const initials = (row.display_name || '?').slice(0, 2).toUpperCase()
   const coverHtml = cover
-    ? `<img src="${htmlEscape(cover)}" class="tp-cover-img" onerror="this.style.display='none'">`
+    ? `<img src="${htmlEscape(cover)}" class="tp-cover-img" data-img-fallback="hide">`
     : `<div class="tp-cover-fallback">${htmlEscape(initials)}</div>`
 
   const body = document.createElement('div')

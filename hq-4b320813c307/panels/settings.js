@@ -1,3 +1,4 @@
+import '/hq-4b320813c307/lib/csp-events.js?v=20261223csp1' // CSP: Ersatz fuer eingebettete onclick/onerror
 import { sb } from '/lib/supabase.js?v=20260610q'
 import { toast, confirmDialog, fmtDateTime, htmlEscape } from '/lib/ui.js?v=20260610q'
 
@@ -210,7 +211,7 @@ export default {
         <div class="s-divider"></div>
         <div class="account-row">
           <div class="account-avatar" id="acct-avatar">
-            ${avatarUrl ? `<img src="${htmlEscape(avatarUrl)}" alt="Avatar" onerror="this.style.display='none';document.getElementById('acct-initials').style.display='grid'" />` : ''}
+            ${avatarUrl ? `<img src="${htmlEscape(avatarUrl)}" alt="Avatar" data-img-fallback="hide-show:acct-initials:grid" />` : ''}
             <span id="acct-initials" style="${avatarUrl ? 'display:none' : ''}">${htmlEscape(initials)}</span>
           </div>
           <div class="account-info">

@@ -1,3 +1,4 @@
+import '/hq-4b320813c307/lib/csp-events.js?v=20261223csp1' // CSP: Ersatz fuer eingebettete onclick/onerror
 import { sb } from '/lib/supabase.js?v=20260610q'
 import { toast, fmtNumber, fmtDateTime, htmlEscape, iconHtml, spinnerHtml } from '/lib/ui.js?v=20260610q'
 import { makeBarChart, makeDonutChart, makeSparkline } from '/lib/charts.js?v=20260610q'
@@ -312,7 +313,7 @@ export default {
         tbody.innerHTML = rows.map((p, i) => {
           const rank = i + 1
           const cover = p.cover
-            ? `<img src="${htmlEscape(p.cover)}" alt="" class="podcast-cover" style="width:40px;height:40px;border-radius:8px;object-fit:cover;flex-shrink:0" onerror="this.style.display='none'">`
+            ? `<img src="${htmlEscape(p.cover)}" alt="" class="podcast-cover" style="width:40px;height:40px;border-radius:8px;object-fit:cover;flex-shrink:0" data-img-fallback="hide">`
             : `<div class="podcast-cover-fallback" style="width:40px;height:40px;border-radius:8px;background:linear-gradient(135deg,#8b5cf6,#06b6d4);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;flex-shrink:0">${htmlEscape(p.title.charAt(0).toUpperCase())}</div>`
           const medal = rank === 1 ? '🥇' : rank === 2 ? '🥈' : rank === 3 ? '🥉' : `<span class="muted">${rank}</span>`
           return `
