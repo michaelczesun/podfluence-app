@@ -80,8 +80,10 @@ async function searchUsers(q) {
   } catch (_) { /* RPC nicht vorhanden → Fallback */ }
   try {
     const term = `%${q.trim()}%`
+    // 23.12.2026 Security H1: Suche ueber die Admin-Sicht, weil sie auch in der Mailadresse sucht
+    // (email ist in users fuer Eingeloggte gesperrt).
     const { data, error } = await sb
-      .from('users')
+      .from('admin_users')
       .select('id, username, full_name, avatar_url')
       .or(`username.ilike.${term},full_name.ilike.${term},email.ilike.${term}`)
       .limit(20)

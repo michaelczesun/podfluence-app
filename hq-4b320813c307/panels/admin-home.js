@@ -261,7 +261,9 @@ async function fetchAlerts() {
       .limit(8)),
 
     // 4) Neue Anmeldungen letzte Stunde
-    safe(sb.from('users')
+    // 23.12.2026 Security H1: Mailadressen kommen aus der Admin-Sicht admin_users, nicht mehr
+    // direkt aus users (dort ist die Spalte email fuer Eingeloggte gesperrt).
+    safe(sb.from('admin_users')
       .select('id,full_name,username,email,avatar_url,created_at', { count: 'exact' })
       .gte('created_at', since1h)
       .order('created_at', { ascending: false })
@@ -285,7 +287,7 @@ async function fetchAlerts() {
   if (spamSuspects.length) {
     try {
       const ids = spamSuspects.map(([uid]) => uid)
-      const { data } = await sb.from('users').select('id,full_name,username,email,avatar_url').in('id', ids)
+      const { data } = await sb.from('admin_users').select('id,full_name,username,email,avatar_url').in('id', ids)
       const byId = new Map((data || []).map(u => [u.id, u]))
       spamDetails = spamSuspects.map(([uid, count]) => ({
         id: uid,

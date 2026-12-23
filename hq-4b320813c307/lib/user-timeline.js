@@ -90,7 +90,7 @@ function safeStr(v, max = 80) {
 
 async function fetchAll(sb, userId) {
   const tasks = [
-    sb.from('users').select('id, created_at, updated_at, email, full_name, username').eq('id', userId).maybeSingle(),
+    sb.from('admin_users').select('id, created_at, updated_at, email, full_name, username').eq('id', userId).maybeSingle(), // 23.12.2026 H1: Admin-Sicht statt users (email dort gesperrt)
     sb.from('updates').select('id, created_at, content').eq('user_id', userId).order('created_at', { ascending: false }).limit(FETCH_LIMIT),
     sb.from('comments').select('id, created_at, content, update_id').eq('user_id', userId).order('created_at', { ascending: false }).limit(FETCH_LIMIT),
     sb.from('listening_activity').select('id, created_at, podcast_title, episode_title, listened_ms').eq('listener_id', userId).order('created_at', { ascending: false }).limit(FETCH_LIMIT),
