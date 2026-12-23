@@ -18,7 +18,9 @@ const PANELS = [
 ];
 
 // Skip-Regex: alles was mutiert / DB schreibt / sendet
-const SKIP = /speichern|löschen|delete|remove|senden|publizier|ban|kick|reset|bestätig|confirm|abmelden|logout|abschicken|verschick|broadcast|push|approve|freigeb|verbieten|sperr|entfern|verwerf|update|anlegen|erstell|create/i;
+// 23.12.2026: Export-Knoepfe (CSV, PDF, PNG, JSON, Drucken) auslassen. Jeder Klick bietet eine Datei
+// zum Speichern an, bei 40 Panels sind das rund 100 Speichern-Fenster in einem Lauf.
+const SKIP = /speichern|löschen|delete|remove|senden|publizier|ban|kick|reset|bestätig|confirm|abmelden|logout|abschicken|verschick|broadcast|push|approve|freigeb|verbieten|sperr|entfern|verwerf|update|anlegen|erstell|create|\bcsv\b|\bpdf\b|\bpng\b|\bjson\b|export|download|herunterlad|drucken|print/i;
 
 const wait = (ms) => new Promise(r => setTimeout(r, ms));
 
