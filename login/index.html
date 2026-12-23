@@ -2,6 +2,9 @@
 <html lang="de">
 <head>
 <meta charset="utf-8" />
+<!-- Schutzregel (23.12.2026): Skripte nur aus eigenen Dateien und von esm.sh, keine eingebetteten Skripte,
+     keine Ereignis-Attribute. Neue fremde Adressen hier eintragen, sonst laden sie nicht. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://esm.sh; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; media-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://nlgedaxiailhhcmgtmdp.supabase.co wss://nlgedaxiailhhcmgtmdp.supabase.co https://esm.sh data: blob:; object-src 'none'; base-uri 'self'; form-action 'self'" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
 <title>Login · hozd</title>
 <meta name="description" content="Login für hozd.app — internes CRM und Account-Verwaltung." />
@@ -150,71 +153,6 @@
   </div>
 </div>
 
-<script type="module">
-  import { supabase, currentUserContext } from '/lib/supabase.js';
-
-  const $ = (id) => document.getElementById(id);
-  const errMsg = $('errMsg');
-  const okMsg = $('okMsg');
-  const submitBtn = $('submitBtn');
-  const magicBtn = $('magicBtn');
-
-  function showError(t) { okMsg.classList.remove('show'); errMsg.textContent = t; errMsg.classList.add('show'); }
-  function showOk(t) { errMsg.classList.remove('show'); okMsg.textContent = t; okMsg.classList.add('show'); }
-
-  async function routeAfterLogin() {
-    const ctx = await currentUserContext();
-    if (!ctx) return;
-    window.location.href = ctx.isAdmin ? '/hq-4b320813c307/' : '/app/';
-  }
-
-  // Auto-Redirect wenn schon eingeloggt
-  (async () => {
-    const ctx = await currentUserContext();
-    if (ctx) {
-      showOk('Schon eingeloggt — leite weiter …');
-      setTimeout(() => routeAfterLogin(), 400);
-    }
-  })();
-
-  $('loginForm').addEventListener('submit', async (e) => {
-    e.preventDefault();
-    const email = $('email').value.trim();
-    const password = $('password').value;
-    if (!email || !password) return;
-    submitBtn.disabled = true;
-    submitBtn.textContent = 'Einloggen …';
-    try {
-      const { error } = await supabase.auth.signInWithPassword({ email, password });
-      if (error) throw error;
-      showOk('Login erfolgreich — leite weiter …');
-      setTimeout(() => routeAfterLogin(), 400);
-    } catch (err) {
-      showError(err.message || 'Login fehlgeschlagen.');
-      submitBtn.disabled = false;
-      submitBtn.textContent = 'Einloggen';
-    }
-  });
-
-  magicBtn.addEventListener('click', async () => {
-    const email = $('email').value.trim();
-    if (!email) { showError('Bitte zuerst E-Mail eintragen.'); return; }
-    magicBtn.disabled = true;
-    magicBtn.textContent = 'Sende …';
-    try {
-      const { error } = await supabase.auth.signInWithOtp({
-        email,
-        options: { emailRedirectTo: window.location.origin + '/login/' },
-      });
-      if (error) throw error;
-      showOk('Magic Link versendet — check deine Mails.');
-    } catch (err) {
-      showError(err.message || 'Magic-Link konnte nicht gesendet werden.');
-    } finally {
-      magicBtn.disabled = false;
-      magicBtn.textContent = 'Magic Link an E-Mail senden';
-    }
-  });
-</script>
+<script type="module" src="/login/login-main.js?v=20261223csp2"></script>
 </body>
 </html>
